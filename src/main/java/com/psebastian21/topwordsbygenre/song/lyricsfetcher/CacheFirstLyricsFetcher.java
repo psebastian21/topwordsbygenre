@@ -15,17 +15,12 @@ public class CacheFirstLyricsFetcher implements LyricsFetcher {
 
     @Override
     public Optional<Song> call() throws Exception {
-        String key = song.getKey();
-
-        Optional<Song> cached = cache.get(key);
+        Optional<Song> cached = cache.get(song.getKey());
         if (cached.isPresent()) {
             return cached;
         }
-
         Optional<Song> result = delegate.call();
-
         result.ifPresent(cache::put);
-
         return result;
     }
 }

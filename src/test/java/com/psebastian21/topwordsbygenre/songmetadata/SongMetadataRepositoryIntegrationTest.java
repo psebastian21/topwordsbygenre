@@ -44,7 +44,7 @@ class SongMetadataRepositoryIntegrationTest {
 
     @Test
     void shouldFetchSongsFromRealEndpointForSalsaAndReggaeton() {
-        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("salsa", "reggaeton"), 10L);
+        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("salsa", "reggaeton"), 10);
 
         assertThat(songsByGenre).containsKeys("salsa", "reggaeton");
         assertThat(songsByGenre.get("salsa")).isNotEmpty();

@@ -54,7 +54,7 @@ public class SongMetadataRepository {
                 .build();
     }
 
-    public Map<String, Set<Song>> getSongsMetadataByGenre(@NotEmpty Set<String> genres, @NotNull Long limit) {
+    public Map<String, Set<Song>> getSongsMetadataByGenre(@NotEmpty Set<String> genres, @NotNull Integer limit) {
         Map<String, Set<Song>> songsByGenre = new LinkedHashMap<>();
 
         for (String genre : genres) {

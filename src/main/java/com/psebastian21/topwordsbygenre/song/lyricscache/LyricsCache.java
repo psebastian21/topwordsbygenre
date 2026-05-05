@@ -3,14 +3,11 @@ package com.psebastian21.topwordsbygenre.song.lyricscache;
 import com.psebastian21.topwordsbygenre.song.Song;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.stereotype.Repository;
-import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.Duration;
 import java.util.Optional;
 
-@Repository
 @RequiredArgsConstructor
 public class LyricsCache {
 

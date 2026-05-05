@@ -67,7 +67,7 @@ class SongMetadataRepositoryTest {
                 )
         )));
 
-        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10L);
+        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10);
 
         assertThat(songsByGenre).containsOnlyKeys("rock");
         assertThat(songsByGenre.get("rock")).containsExactly(
@@ -87,7 +87,7 @@ class SongMetadataRepositoryTest {
                 )
         )));
 
-        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10L);
+        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10);
 
         assertThat(songsByGenre.get("rock")).isEmpty();
     }
@@ -104,7 +104,7 @@ class SongMetadataRepositoryTest {
                 )
         )));
 
-        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10L);
+        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10);
 
         assertThat(songsByGenre.get("rock")).isEmpty();
     }
@@ -124,7 +124,7 @@ class SongMetadataRepositoryTest {
                 )
         )));
 
-        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10L);
+        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10);
 
         assertThat(songsByGenre.get("rock")).containsExactly(
                 new Song(new SongMetadata("1", "Mi Cancion", List.of("Artist A"), "Artist A", "rock"), null)
@@ -146,7 +146,7 @@ class SongMetadataRepositoryTest {
                 )
         )));
 
-        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10L);
+        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10);
 
         assertThat(songsByGenre.get("rock")).isEmpty();
     }
@@ -163,7 +163,7 @@ class SongMetadataRepositoryTest {
                 )
         )));
 
-        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10L);
+        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10);
 
         assertThat(songsByGenre.get("rock")).isEmpty();
     }
@@ -172,7 +172,7 @@ class SongMetadataRepositoryTest {
     void shouldReturnEmptySetWhenResponseIsNull() {
         when(responseSpec.body(MusicBrainzResponse.class)).thenReturn(null);
 
-        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10L);
+        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10);
 
         assertThat(songsByGenre).containsOnlyKeys("rock");
         assertThat(songsByGenre.get("rock")).isEmpty();
@@ -197,7 +197,7 @@ class SongMetadataRepositoryTest {
                 )
         )));
 
-        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10L);
+        Map<String, Set<Song>> songsByGenre = songMetadataRepository.getSongsMetadataByGenre(Set.of("rock"), 10);
 
         assertThat(songsByGenre.get("rock")).containsExactly(
                 new Song(new SongMetadata("1", "Mi Cancion", List.of("Artist A"), "Artist A", "rock"), null)
